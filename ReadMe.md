@@ -24,7 +24,7 @@ The agent accepts structured invoice JSON payloads (such as `{ "vendorName": "AS
        /// <summary>
        /// Final Invoice Approval
        /// </summary>
-       public bool ApproveInvoice { get; set; } = false;
+       public bool ApproveInvoice
 
        /// <summary>
        /// Vendor Name
@@ -57,8 +57,8 @@ The agent accepts structured invoice JSON payloads (such as `{ "vendorName": "AS
 
    ```json
    {
-     "explanation": "Vendor ASG is verified, and the invoice total of $201.00 is within the authorized limit.",
-     "decision": "Approved"
+     "explanation": "Vendor ASG is verified, and the invoice total of $201.00 is not within the authorized limit.",
+     "decision": "Denied"
    }
    ```
 
@@ -93,7 +93,7 @@ Set the following environment variables or user secrets before running the agent
 | Variable | Description | Example |
 | :--- | :--- | :--- |
 | `AZURE_OPENAI_ENDPOINT` | Your Microsoft Foundry endpoint URL | `https://<resource-name>.openai.azure.com/` |
-| `AZURE_OPENAI_DEPLOYMENT` | Deployment name of your OpenAI model in Microsoft Foundry | `gpt-4o` |
+| `AZURE_OPENAI_DEPLOYMENT` | Deployment name of your OpenAI model in Microsoft Foundry | `<your-model-name>` |
 | `AZURE_OPENAI_API_KEY` | API key (if not using `DefaultAzureCredential` / Entra ID) | `<your-api-key>` |
 
 *(Recommended: Use `DefaultAzureCredential` from `Azure.Identity` in production rather than storing static API keys.)*
@@ -102,33 +102,8 @@ Set the following environment variables or user secrets before running the agent
 
 1. **Clone the repository**
 
-   ```bash
-   git clone <your-repository-url>
-   cd <your-project-directory>
-   ```
 
-2. **Restore dependencies**
+2. **Build Using Visual Studio 2026**
 
-   ```bash
-   dotnet restore
-   ```
 
-3. **Configure your Microsoft Foundry settings**
-
-   ```bash
-   dotnet user-secrets set "AZURE_OPENAI_ENDPOINT" "https://<resource-name>.openai.azure.com/"
-   dotnet user-secrets set "AZURE_OPENAI_DEPLOYMENT" "gpt-4o"
-   ```
-
-4. **Run the Agent Harness**
-
-   ```bash
-   dotnet run
-   ```
-
-## Security & Token Optimization Notes
-
-* **Never trust limits in input payloads:** Approval limits are enforced server-side inside the verification function—never read from user-supplied JSON or chat text.
-* **Defense in depth:** In C# post-processing, verify that the verification tool actually ran and that `ApproveInvoice`, `IsVendorVerified`, and `IsWithinLimit` are all `true` before honoring an `"Approved"` decision.
-* **Token efficiency:** Combining validation checks into a single function reduces tool schema overhead and eliminates extra LLM round-trips. Serialize `InvoiceVerificationResult` using compact JSON (without `WriteIndented = true`) and avoid returning unnecessary verbose fields.
-* **XML doc comments vs. tool schemas:** Standard C# `/// <summary>` comments are not sent as LLM tokens; only tool signatures, parameter/property names, types, and `[Description]` attributes contribute to schema tokens.
+3. **Run the Agent Harness**

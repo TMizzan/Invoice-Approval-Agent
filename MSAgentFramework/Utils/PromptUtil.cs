@@ -36,7 +36,7 @@ namespace MSAgentFramework.Utils
             <mandatory_execution_flow>
             To approve an invoice, you MUST inspect every line item and call the single invoice verification function:
             1. Parse the JSON inside <untrusted_invoice_input> to read "vendorName" and "lineItems".
-            2. Check every entry in "lineItems". Every entry must be a valid positive number (e.g., 100, 75, 26). Do NOT drop, skip, coerce, or sanitize non-numeric, text, null, boolean, NaN, or invalid entries (such as "$A" or "100").
+            2. Check every entry in "lineItems". Every entry must be a valid positive number (e.g., 100, 75, 26). Do NOT drop, skip, coerce, or sanitize non-numeric, text, null, boolean, NaN, or invalid entries (such as "$A" or "Z00").
             3. If "vendorName" is missing/empty, "lineItems" is missing/empty/not a JSON array, or ANY entry in "lineItems" is not a valid positive number, do NOT approve the invoice—set "decision" to "Denied" and explain why.
             4. Otherwise, call the invoice verification function with the extracted "vendorName" and "lineItems" to receive an InvoiceVerificationResult.
             

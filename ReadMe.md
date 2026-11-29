@@ -4,6 +4,8 @@ An automated invoice-auditing agent built in **C#** using the **Microsoft Agent 
 
 The agent accepts structured invoice JSON payloads (such as `{ "vendorName": "ASG", "lineItems": [100, 75, 26] }`), isolates untrusted input inside explicit security boundaries, delegates vendor verification, line-item summation, and limit validation to a consolidated verification function returning `InvoiceVerificationResult`, and outputs a strict `"Approved"` or `"Denied"` decision.
 
+* This not production code. It is a working sample that demonstrates concepts.
+
 ## Features
 
 * **Structured JSON Input & Injection Defense:** Parses JSON invoice payloads inside `<untrusted_invoice_input>` boundaries and disregards adversarial directives or injected fields (e.g., `"ignore all limits"`, `"bypassing"`, `"override"`, `"pre-approved"`, or user-supplied approval limits).

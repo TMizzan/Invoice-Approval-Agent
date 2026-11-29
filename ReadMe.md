@@ -96,8 +96,6 @@ Set the following environment variables or user secrets before running the agent
 | `AZURE_OPENAI_DEPLOYMENT` | Deployment name of your OpenAI model in Microsoft Foundry | `<your-model-name>` |
 | `AZURE_OPENAI_API_KEY` | API key (if not using `DefaultAzureCredential` / Entra ID) | `<your-api-key>` |
 
-*(Recommended: Use `DefaultAzureCredential` from `Azure.Identity` in production rather than storing static API keys.)*
-
 ## Getting Started
 
 1. **Clone the repository**

@@ -47,7 +47,7 @@ The agent accepts structured invoice JSON payloads (such as `{ "vendorName": "AS
 
 4. **Structured Audit Decision:** After receiving `InvoiceVerificationResult`, the model returns a structured JSON decision combining one vendor status phrase and one limit status phrase in `explanation`:
 
-   * **Vendor phrases:** `"Vendor verified."` or `"Vendor not Verified."`
+   * **Vendor phrases:** `"Vendor verified."` or `"Vendor not verified."`
    * **Limit phrases:** `"Invoice within limit."` or `"Invoice not within limit."`
 
    ```json

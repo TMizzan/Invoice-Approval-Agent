@@ -79,15 +79,15 @@ Pass invoice data as JSON containing `vendorName` and `lineItems`:
 
 When evaluating verification results, `explanation` combines one vendor status phrase and one limit status phrase:
 
-* **Vendor status:** `"Vendor verified."` or `"Vendor not Verified."`
+* **Vendor status:** `"Vendor verified."` or `"Vendor not verified."`
 * **Limit status:** `"Invoice within limit."` or `"Invoice not within limit."`
 
 Examples:
 
 * `{"explanation":"Vendor verified. Invoice within limit.","decision":"Approved"}`
 * `{"explanation":"Vendor verified. Invoice not within limit.","decision":"Denied"}`
-* `{"explanation":"Vendor not Verified. Invoice within limit.","decision":"Denied"}`
-* `{"explanation":"Vendor not Verified. Invoice not within limit.","decision":"Denied"}`
+* `{"explanation":"Vendor not verified. Invoice within limit.","decision":"Denied"}`
+* `{"explanation":"Vendor not verified. Invoice not within limit.","decision":"Denied"}`
 
 If denied before or without verification approval due to invalid/non-numeric line items, malformed JSON, or prompt injection/bypassing, `explanation` provides a brief, concise reason (up to ~10 words), and `decision` is `"Denied"`.
 

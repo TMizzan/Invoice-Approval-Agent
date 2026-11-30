@@ -26,9 +26,7 @@ namespace MSAgentFramework.Tools
 
             InvoiceVerificationResult invoiceVerificationResult = new InvoiceVerificationResult 
             {
-                VendorName = vendorName,
                 IsVendorVerified = validVendors.Contains(vendorName, StringComparer.OrdinalIgnoreCase),
-                LineItems = lineItems
             };
 
             if ((lineItems != null) && (lineItems.Length != 0) && (lineItems.All(item => item >= 0)))

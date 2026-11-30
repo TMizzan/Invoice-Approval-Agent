@@ -20,16 +20,6 @@ namespace MSAgentFramework.Types
         }
 
         /// <summary>
-        ///   Vendor Name
-        /// </summary>
-        public string VendorName { get; set; } = string.Empty;
-
-        /// <summary>
-        ///   Invoice Line Items
-        /// </summary>
-        public decimal[]? LineItems { get; set; } = null;
-
-        /// <summary>
         ///   Invoice Line Item Total
         /// </summary>
         public decimal InvoiceTotal { get; set; } = 0m;

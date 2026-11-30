@@ -87,7 +87,7 @@ namespace MSAgentFramework.AgentHarness
                 Description = this.ModelDescription,
                 HarnessInstructions = "Use tools deliberately and report approval results.",
                 ChatOptions = new ChatOptions { Instructions = this.Instructions, 
-                                                Tools = (this.Tools != null) ? Tools : null, 
+                                                Tools = (this.Tools != null) ? this.Tools : null, 
                                                 Temperature = 0.2f },
                 DisableWebSearch = true,
                 DisableFileMemory = true,
